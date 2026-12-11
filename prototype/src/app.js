@@ -6,6 +6,8 @@ import './lib/actions.js';
 
 const app = document.getElementById('app');
 const root = document.documentElement;
+// Sandboxed viewers give the page an opaque origin ("null"); postMessage then needs '*'.
+const TARGET = location.origin === 'null' ? '*' : location.origin;
 const modules = import.meta.glob(['./screens/*.js', '!./screens/registry.js']);
 
 /* ---------- Route ---------- */
@@ -19,7 +21,7 @@ let route = parse();
 
 /* ---------- Toast (shown by the shell so it sits above the frame) ---------- */
 function toast(text) {
-  if (window.parent !== window) { window.parent.postMessage({ type: 'proto:toast', text }, location.origin); return; }
+  if (window.parent !== window) { window.parent.postMessage({ type: 'proto:toast', text }, TARGET); return; }
   const el = document.createElement('div');
   el.className = 'toast';
   el.textContent = text;
@@ -36,7 +38,7 @@ function hashFor(id, state, extra = {}) {
 }
 function go(id, state = null, extra = {}) { location.hash = hashFor(id, state, extra); }
 function tellShell() {
-  if (window.parent !== window) window.parent.postMessage({ type: 'proto:route', id: route.id, state: route.state }, location.origin);
+  if (window.parent !== window) window.parent.postMessage({ type: 'proto:route', id: route.id, state: route.state }, TARGET);
 }
 // A click inside a screen changed its state: keep the URL and the toolbar in step.
 function setState(state, { rerender = false } = {}) {
@@ -133,7 +135,7 @@ window.addEventListener('hashchange', () => {
   render();
 });
 window.addEventListener('message', (e) => {
-  if (e.origin !== location.origin || !e.data || e.data.type !== 'proto:set') return;
+  if (e.source !== window.parent || !e.data || e.data.type !== 'proto:set') return;
   root.dataset.mode = e.data.mode;
   if (e.data.notes) root.dataset.notes = 'on'; else delete root.dataset.notes;
   if (e.data.state && e.data.state !== route.state) { route.state = e.data.state; render({ forcedState: true }); }

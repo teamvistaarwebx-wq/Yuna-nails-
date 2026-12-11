@@ -23,7 +23,7 @@ export const posts = [
     category: 'sustainability',
     date: '2026-10-02',
     author: 'Sanprita',
-    image: '/journal/eco-hero.jpg',
+    image: 'journal/eco-hero.jpg',
     imageAlt: 'A hand with sage green press-on nails beside an open case of the same set, on linen',
     dek: 'Wondering if press-on nails are actually eco-friendly? Sanprita does the full breakdown, from chemicals to packaging to reusability, for Indian buyers.',
     intro: [
@@ -38,7 +38,7 @@ export const posts = [
           'Think about the last time you got a salon manicure. The technician used several cotton pads, aluminum foils for soak-off, a disposable nail file, and a small pile of acetone-soaked tissue. All of that, for a single session, goes straight into the bin. Multiply that by a fortnightly visit and you are looking at a lot of single-use waste over the course of a year. More than most of us picture when we are scrolling Instagram waiting for the top coat to cure.',
           'Then there are the chemicals. Gel and acrylic nails involve volatile organic compounds, or VOCs. These are the fumes that give nail salons that distinctive chemical smell. VOCs are not great for air quality, inside the salon or outside, and for the technicians who breathe them in all day, long-term exposure is a real concern. We rarely think about that when we are picking a colour.',
         ],
-        image: { src: '/journal/eco-salon.jpg', alt: 'Cotton pads, foil wraps and a cuticle pusher on a salon counter' },
+        image: { src: 'journal/eco-salon.jpg', alt: 'Cotton pads, foil wraps and a cuticle pusher on a salon counter' },
       },
       {
         id: 'press-ons-ahead',
@@ -48,7 +48,7 @@ export const posts = [
           'There is also what you are skipping. No salon trip means no acetone soak, no foil waste, no pile of single-use cotton. The application at home involves a nail file and an adhesive tab, and that is about it. For someone who used to get monthly salon visits, that difference in waste over a year is not trivial.',
           'Press-ons also sidestep the harsher chemicals that go into gel and acrylic application. No UV curing, no acrylic powder, no liquid monomer. Press-ons are not chemical-free, but the footprint of a home application is genuinely smaller compared to a full salon service.',
         ],
-        image: { src: '/journal/eco-tray.jpg', alt: 'Fingers lifting a pink press-on nail from its storage case' },
+        image: { src: 'journal/eco-tray.jpg', alt: 'Fingers lifting a pink press-on nail from its storage case' },
       },
       {
         id: 'not-skipping',
@@ -74,7 +74,7 @@ export const posts = [
     title: 'Keeping Your Nails Healthy After Long-Wear Press-Ons',
     category: 'care',
     date: '2026-09-30',
-    image: '/journal/nails-healthy.jpg',
+    image: 'journal/nails-healthy.jpg',
     imageAlt: 'A hand with natural nails resting on a folded towel beside a small bottle of oil',
   },
   {
@@ -82,7 +82,7 @@ export const posts = [
     title: 'Diwali 2026: Press-On Nail Shades Beyond Red & Gold',
     category: 'shades',
     date: '2026-09-30',
-    image: '/journal/diwali-shades.jpg',
+    image: 'journal/diwali-shades.jpg',
     imageAlt: 'Hands with emerald and navy nails on cream silk with gold embroidery, diyas behind',
   },
   {
@@ -90,7 +90,7 @@ export const posts = [
     title: 'Salon Nails vs Press-Ons: My Honest Cost Breakdown',
     category: 'value',
     date: '2026-09-29',
-    image: '/journal/cost-breakdown.jpg',
+    image: 'journal/cost-breakdown.jpg',
     imageAlt: 'A hand with mauve press-ons beside an open case, a calculator and a notebook',
   },
 ];

@@ -3,6 +3,8 @@
 import { screens, PRIORITY_LABELS, JOURNEY, BUILT_STEP, byId } from './screens/registry.js';
 
 const root = document.documentElement;
+// Sandboxed viewers give the page an opaque origin ("null"); postMessage then needs '*'.
+const TARGET = location.origin === 'null' ? '*' : location.origin;
 const toolbar = document.getElementById('toolbar');
 const shell = document.getElementById('shell');
 
@@ -139,7 +141,7 @@ function renderStage() {
   const phone = prefs.device === 'phone';
   shell.innerHTML = `
     <div class="stage stage--${prefs.device}">
-      <div class="device-wrap"><div class="device"><iframe id="frame" title="${def ? def.title : 'Screen'}" src="/screen.html${hashFor(route)}"></iframe></div></div>
+      <div class="device-wrap"><div class="device"><iframe id="frame" title="${def ? def.title : 'Screen'}" src="screen.html${hashFor(route)}"></iframe></div></div>
       ${phone ? `<p class="stage__caption">${def ? `${def.title} · ${def.summary}` : ''}</p>` : ''}
     </div>`;
   frame = document.getElementById('frame');
@@ -159,11 +161,12 @@ window.addEventListener('resize', fitPhone);
 // Shell → screen: mode, notes and state.
 function pushToFrame() {
   if (!frame || !frame.contentWindow) return;
-  frame.contentWindow.postMessage({ type: 'proto:set', mode: prefs.mode, notes: prefs.notes, state: route.state }, location.origin);
+  frame.contentWindow.postMessage({ type: 'proto:set', mode: prefs.mode, notes: prefs.notes, state: route.state }, TARGET);
 }
 // Screen → shell: the screen or state changed from inside (a click), or asks for a toast.
 window.addEventListener('message', (e) => {
-  if (e.origin !== location.origin || !e.data) return;
+  // Accept only messages from our own screen frame (works on a normal origin and inside a sandboxed viewer).
+  if (!frame || e.source !== frame.contentWindow || !e.data) return;
   if (e.data.type === 'proto:route') {
     const next = { id: e.data.id, state: e.data.state || null, journey: route ? route.journey : null };
     if (next.journey !== null) {

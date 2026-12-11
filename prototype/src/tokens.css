@@ -1,9 +1,9 @@
 /* Design tokens: the only place brand values live. Components read var(--…) and nothing else.
    Styled mode = Soft Glam (brief 3). Wireframe mode = the same tokens set to greys (brief 14, "grey first"). */
 
-@font-face { font-family: "Urbanist"; src: url("/fonts/urbanist-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Urbanist"; src: url("/fonts/urbanist-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Urbanist"; src: url("/fonts/urbanist-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Urbanist"; src: url("../fonts/urbanist-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Urbanist"; src: url("../fonts/urbanist-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Urbanist"; src: url("../fonts/urbanist-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 /* Darel Rolando: add @font-face here when the licensed woff2 files arrive (open item 10). Until then the fallback serif is used. */
 
 :root {
