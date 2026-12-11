@@ -41,6 +41,7 @@ It opens on http://localhost:5173 (Vite prints another port if 5173 is busy). Fr
 | Offers: bundle tiers, nudges, gift thresholds | `data/offers.js` |
 | Kit "coming soon / launched" switch, remover, WhatsApp | `data/settings.js` |
 | Products (names and prices) | `data/products.js` |
+| Journal stories (copied from the live Journal) and photos | `data/journal.js`, `public/journal/` |
 | Screens and their states | `src/screens/registry.js` |
 | Reusable components (header, footer, product card, size sheet, cart drawer, bundle selector, kit block) | `src/components/` |
 | Store styles | `src/site.css`, `src/ui.css` |
@@ -70,7 +71,11 @@ npm run shoot -- http://127.0.0.1:5173 screens all
 node scripts/journey-test.mjs http://127.0.0.1:5173 screens/journey
 ```
 
-The first takes screenshots of every screen and state at 375 and 1440 px in both modes, and reports any horizontal overflow or page error. The second clicks through the journey, quick add and the kit switch, and reports pass or fail for each step. It needs Playwright, which is preinstalled in the Vistaar workspace; elsewhere, run `npm i -D playwright` first.
+```bash
+node scripts/journal-test.mjs http://127.0.0.1:5173
+```
+
+The first takes screenshots of every screen and state at 375 and 1440 px in both modes, and reports any horizontal overflow or page error. The second clicks through the journey, quick add and the kit switch; the third clicks through the Journal. Both report pass or fail for each step. It needs Playwright, which is preinstalled in the Vistaar workspace; elsewhere, run `npm i -D playwright` first.
 
 ## Porting to Shopify later
 

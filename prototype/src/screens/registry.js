@@ -69,6 +69,14 @@ export const screens = [
   { id: '404', title: '404', brief: '9.9', priority: 3, step: 4, summary: 'A calm way back.', states: [{ id: 'default', label: 'Default' }] },
   { id: 'empty-cart', title: 'Empty cart page', brief: '9.9', priority: 3, step: 4, summary: 'Bestsellers and the kit teaser.', states: [{ id: 'default', label: 'Default' }] },
 
+  // Journal (blog), built 11 Dec from a recording of the live Journal
+  { id: 'journal', title: 'Journal', brief: '9.9 (content)', priority: 4, step: 6,
+    summary: 'The blog: hero with inline sign-up, featured story, category tabs, story grid.',
+    states: [{ id: 'all', label: 'All stories' }, { id: 'category', label: 'One category' }, { id: 'subscribed', label: 'Subscribed' }] },
+  { id: 'article', title: 'Journal story', brief: '9.9 (content)', priority: 4, step: 6,
+    summary: 'A full story with reading progress, contents, share and more stories.',
+    states: [{ id: 'default', label: 'Story' }, { id: 'toc-open', label: 'Contents open (phone)' }, { id: 'placeholder', label: 'Story without text yet' }] },
+
   // System
   { id: 'tokens', title: 'Design tokens', brief: '3, 12', priority: 9, step: 1,
     summary: 'Colours, type, spacing, buttons and annotation tags. Flip Wireframe and Styled to compare.',
@@ -80,6 +88,7 @@ export const PRIORITY_LABELS = {
   1: 'Priority 1: the buying path',
   2: 'Priority 2: home, navigation and sizing',
   3: 'Priority 3: support pages',
+  4: 'Journal',
   9: 'System',
 };
 
@@ -93,5 +102,5 @@ export const JOURNEY = [
   { id: 'checkout', label: 'GoKwik placeholder' },
 ];
 
-export const BUILT_STEP = 5; // screens with step <= BUILT_STEP are built
+export const BUILT_STEP = 6; // screens with step <= BUILT_STEP are built
 export const byId = (id) => screens.find((s) => s.id === id);

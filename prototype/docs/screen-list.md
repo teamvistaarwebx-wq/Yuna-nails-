@@ -22,6 +22,8 @@ Every screen and state in the prototype, with its brief section. Open any of the
 | 15 | Track order | `#/track` | 9.9 | Order number and phone or email |
 | 16 | 404 | `#/404` | 9.9 | A way back to the bestsellers |
 | 17 | Empty cart page | `#/empty-cart` | 9.9 | Bestsellers and the kit teaser |
+| 18 | Journal (blog) | `#/journal` | 9.9, content | `all` all stories · `category` one category tab · `subscribed` inline sign-up confirmed |
+| 19 | Journal story | `#/article` | 9.9, content | `default` full story · `toc-open` contents open on phones · `placeholder` a story whose text is not in yet |
 | — | Design tokens | `#/tokens` | 3, 12 | Colours with live contrast, type, spacing, buttons, annotations |
 
 ## Interactions that work
@@ -42,6 +44,18 @@ Every screen and state in the prototype, with its brief section. Open any of the
 - **Header:** the menu drawer, and predictive search with hand thumbnails (try "Rou").
 - **Forms:** the kit notify-me, footer sign-up and contact forms confirm inline. Nothing is sent.
 - **Video:** the landing and home heroes switch between poster and playing.
+
+## Journal
+
+The Journal content is copied from the live site (yunanails.in/blogs/journal), from a screen recording dated 11 Dec 2026: one full story ("Sustainable Luxury: Are Press-On Nails Eco-Friendly?", word for word) and three more with their real titles, dates and photos. Photos are the current site's photos, tagged "Placeholder photo".
+
+- **Index:** a hero with the inline subscribe form, a featured story, category tabs that filter, a story grid, and the "Find a design made for your fingertips" banner to the shop.
+- **Story:**
+  - A reading-progress bar and an "In this story" contents list that stays beside the text on desktop and highlights the section in view; on phones it folds into one tap.
+  - Share by email or copy link, the banner to the shop, and "More from the Journal".
+- **Linking:** the footer's Shop column links to the Journal, as on the live site.
+
+`scripts/journal-test.mjs` clicks through it at desktop and phone widths: 26 checks, all passing on 11 Dec 2026.
 
 ## Main journey
 

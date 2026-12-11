@@ -31,12 +31,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tb__toggle { width: 32px; padding: 0; }
 
 /* ---------- Stage ---------- */
-.stage { min-height: 100vh; padding: calc(var(--tb-h) + 32px) 16px 32px; background: var(--stage-bg); display: grid; justify-items: center; align-content: start; }
+.stage { grid-template-columns: minmax(0, 1fr); min-height: 100vh; padding: calc(var(--tb-h) + 32px) 16px 32px; background: var(--stage-bg); display: grid; justify-items: center; align-content: start; }
 .stage--phone .device-wrap { position: relative; width: calc(375px * var(--scale, 1)); height: calc(812px * var(--scale, 1)); }
 .stage--phone .device { position: absolute; top: 0; left: 0; width: 375px; height: 812px; border-radius: 44px; padding: 12px; background: #1D1B1B; box-shadow: 0 20px 60px rgba(0,0,0,.18); transform-origin: top left; transform: scale(var(--scale, 1)); }
 .stage--phone iframe { width: 351px; height: 788px; border: 0; border-radius: 34px; background: var(--color-bg); display: block; }
 .stage--desktop { padding: calc(var(--tb-h) + 24px) 0 0; }
-.stage--desktop .device { width: 100%; max-width: 1440px; }
+.stage--desktop .device-wrap { width: 100%; max-width: 1440px; }
+.stage--desktop .device { width: 100%; }
 .stage--desktop iframe { width: 100%; height: calc(100vh - var(--tb-h) - 24px); border: 0; display: block; background: var(--color-bg); }
 .stage__caption { font: 13px system-ui, sans-serif; color: #6E6762; margin-top: 12px; text-align: center; }
 

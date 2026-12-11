@@ -46,6 +46,14 @@ These need the store (yunanails.in is not reachable from the Vistaar workspace) 
 | paste one real Judge.me review | `src/components/tiles.js` | Homepage real hands, landing proof |
 | real reviews load from Judge.me on the store | `src/screens/product.js` | Product page reviews |
 
+## Journal
+
+| Tag text | Set in | Appears on |
+| --- | --- | --- |
+| Journal categories | `data/journal.js` → `CATEGORIES` | Journal index (the filter tabs are our own grouping) |
+| words hidden in the recording | `data/journal.js` (last section of the eco story) | Journal story: two phrases sat behind the live site's chat button in the recording |
+| copy this story's text from the live Journal | `src/screens/article.js` | The three stories whose text was not in the recording |
+
 ## Sample values in use
 
 So the bag can calculate, the prototype uses these sample values. Each one is tagged wherever it shows; none is a client decision.

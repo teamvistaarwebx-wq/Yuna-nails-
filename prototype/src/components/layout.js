@@ -104,7 +104,7 @@ export function footer() {
         </div>
       </div>
       <nav aria-label="Shop"><p class="footer__title">Shop</p><ul>
-        <li><a href="#/collection">Shop all</a></li><li><a href="#/collection">Bestsellers</a></li><li><a href="#/kit">Nail care kit</a></li><li><a href="#/contact">Custom orders</a></li></ul></nav>
+        <li><a href="#/collection">Shop all</a></li><li><a href="#/collection">Bestsellers</a></li><li><a href="#/kit">Nail care kit</a></li><li><a href="#/contact">Custom orders</a></li><li><a href="#/journal">Journal</a></li></ul></nav>
       <nav aria-label="Help"><p class="footer__title">Help</p><ul>
         <li><a href="#/size-guide">Size guide</a></li><li><a href="#/faq">FAQ</a></li><li><a href="#/track">Track order</a></li><li><a href="#/contact">Contact</a></li></ul></nav>
       <nav aria-label="Policies"><p class="footer__title">Policies</p><ul>
