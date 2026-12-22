@@ -69,6 +69,11 @@ export const screens = [
   { id: '404', title: '404', brief: '9.9', priority: 3, step: 4, summary: 'A calm way back.', states: [{ id: 'default', label: 'Default' }] },
   { id: 'empty-cart', title: 'Empty cart page', brief: '9.9', priority: 3, step: 4, summary: 'Bestsellers and the kit teaser.', states: [{ id: 'default', label: 'Default' }] },
 
+  // Quiz, redesigned 22 Dec from the current quiz and the review notes
+  { id: 'quiz', title: 'Find your nails quiz', brief: '9.4 (quiz)', priority: 2, step: 6,
+    summary: 'Four short steps on one screen each, Back/Next at the top with a progress ring, results as product cards.',
+    states: [{ id: 'aesthetic', label: 'Step 1: aesthetic' }, { id: 'shape', label: 'Step 2: shape' }, { id: 'length', label: 'Step 3: length' }, { id: 'size', label: 'Step 4: size' }, { id: 'results', label: 'Results' }] },
+
   // Journal (blog), built 11 Dec from a recording of the live Journal
   { id: 'journal', title: 'Journal', brief: '9.9 (content)', priority: 4, step: 6,
     summary: 'The blog: hero with inline sign-up, featured story, category tabs, story grid.',

@@ -22,6 +22,7 @@ Every screen and state in the prototype, with its brief section. Open any of the
 | 15 | Track order | `#/track` | 9.9 | Order number and phone or email |
 | 16 | 404 | `#/404` | 9.9 | A way back to the bestsellers |
 | 17 | Empty cart page | `#/empty-cart` | 9.9 | Bestsellers and the kit teaser |
+| 17b | Find your nails quiz | `#/quiz` | 9.4, quiz | `aesthetic` · `shape` · `length` · `size` · `results` |
 | 18 | Journal (blog) | `#/journal` | 9.9, content | `all` all stories · `category` one category tab · `subscribed` inline sign-up confirmed |
 | 19 | Journal story | `#/article` | 9.9, content | `default` full story · `toc-open` contents open on phones · `placeholder` a story whose text is not in yet |
 | — | Design tokens | `#/tokens` | 3, 12 | Colours with live contrast, type, spacing, buttons, annotations |
@@ -44,6 +45,18 @@ Every screen and state in the prototype, with its brief section. Open any of the
 - **Header:** the menu drawer, and predictive search with hand thumbnails (try "Rou").
 - **Forms:** the kit notify-me, footer sign-up and contact forms confirm inline. Nothing is sent.
 - **Video:** the landing and home heroes switch between poster and playing.
+
+## Quiz (redesigned 22 Dec)
+
+Changes from the review notes:
+
+- **Top bar:** Back and Next sit at the top beside a circular progress ring, so each step fits on one screen with no scrolling. This holds at 375 × 812, at a short 390 × 664 phone and at 1440 × 900.
+- **Look:** a regular heading in one colour, and no olive anywhere: burgundy and soft blue only. A check badge replaces the radio dot.
+- **Phones:** compact rows, with arrows beside the words; on phones Back is an arrow only, so the bar never wraps.
+- **Options:** three shapes (Almond, Oval, Square), with "Squoval" renamed Oval, and three lengths (short, medium, long).
+- **Results:** the standard product card, 4 columns on desktop and 2 on phones.
+
+The aesthetic step's wording and photos come from the current quiz; the photos are placeholders. `scripts/quiz-test.mjs`: 63 checks, all passing on 22 Dec 2026.
 
 ## Journal
 

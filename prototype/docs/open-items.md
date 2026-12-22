@@ -46,6 +46,14 @@ These need the store (yunanails.in is not reachable from the Vistaar workspace) 
 | paste one real Judge.me review | `src/components/tiles.js` | Homepage real hands, landing proof |
 | real reviews load from Judge.me on the store | `src/screens/product.js` | Product page reviews |
 
+## Quiz
+
+| Tag text | Set in | Appears on |
+| --- | --- | --- |
+| the live quiz has 6 questions; which others to keep | `data/quiz.js` → `stepsConfirm` | Quiz, every step (the prototype has 4: aesthetic, shape, length, size) |
+| which three shapes | `data/quiz.js` → `shapesConfirm` | Quiz shape step (Almond, Oval, Square used for now) |
+| how answers match products | `data/quiz.js` → `matchConfirm` | Quiz results (needs shape and length on each product) |
+
 ## Journal
 
 | Tag text | Set in | Appears on |

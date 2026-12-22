@@ -75,6 +75,10 @@ node scripts/journey-test.mjs http://127.0.0.1:5173 screens/journey
 node scripts/journal-test.mjs http://127.0.0.1:5173
 ```
 
+```bash
+node scripts/quiz-test.mjs http://127.0.0.1:5173
+```
+
 The first takes screenshots of every screen and state at 375 and 1440 px in both modes, and reports any horizontal overflow or page error. The second clicks through the journey, quick add and the kit switch; the third clicks through the Journal. Both report pass or fail for each step. It needs Playwright, which is preinstalled in the Vistaar workspace; elsewhere, run `npm i -D playwright` first.
 
 ## Porting to Shopify later

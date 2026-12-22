@@ -1,0 +1,109 @@
+/* "Find your nails" quiz. Fits one screen per step: header + top bar + question + options, no scrolling.
+   Regular heading font (no condensed or two-tone heading), no olive: burgundy and soft blue only. Phone first. */
+
+.quiz { min-height: calc(100vh - var(--quiz-chrome, 92px)); min-height: calc(100dvh - var(--quiz-chrome, 92px)); display: flex; }
+.quiz--results { min-height: 0; }
+.quiz__inner { flex: 1; width: 100%; display: flex; flex-direction: column; gap: var(--space-2); padding-block: var(--space-2); min-height: 0; }
+.quiz__confirm { text-align: center; margin-top: auto; }
+
+/* Top bar: progress ring left, Back / Next right */
+.qbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.qbar__progress { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.qring { position: relative; width: 48px; height: 48px; flex: none; }
+.qring > svg { width: 48px; height: 48px; transform: rotate(-90deg); }
+.qring__track { fill: none; stroke: var(--color-line); stroke-width: 3; }
+.qring__fill { fill: none; stroke: var(--color-text); stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset .35s ease; }
+.qring__num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.qring__num .icon { width: 18px; height: 18px; stroke-width: 2; }
+.qbar__text { display: grid; line-height: 1.25; min-width: 0; }
+.qbar__step { font-size: 12px; color: var(--color-muted); }
+.qbar__label { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qbar__nav { display: flex; align-items: center; gap: 4px; flex: none; }
+.qbtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--tap); padding: 0 16px; border-radius: var(--radius); border: var(--line) solid var(--color-text); background: transparent; color: var(--color-text); font-size: 15px; font-weight: 500; white-space: nowrap; }
+.qbtn .icon { width: 18px; height: 18px; flex: none; }
+.qbtn--back { border-color: transparent; padding: 0 10px; }
+.qbtn--next { background: var(--color-text); color: var(--color-on-primary); }
+.qbtn[aria-disabled="true"] { opacity: .45; }
+@media (hover: hover) { .qbtn--back:hover { text-decoration: underline; } .qbtn--next:not([aria-disabled="true"]):hover { opacity: .9; } }
+.qnudge { margin: 0; padding: var(--space-1) var(--space-2); background: var(--color-info); border-radius: var(--radius); font-size: var(--text-sm); text-align: center; }
+
+/* Question */
+.qstep { flex: 1; display: flex; flex-direction: column; gap: var(--space-2); min-height: 0; }
+.qhead { text-align: center; display: grid; gap: 4px; justify-items: center; }
+.qhead__q { font: 400 26px/1.15 var(--font-heading); letter-spacing: 0; margin: 0; text-wrap: balance; }
+.qhead__hint { margin: 0; color: var(--color-muted); font-size: 15px; }
+
+/* Options: compact rows on phones */
+.qopts { display: grid; gap: var(--space-1); align-content: start; }
+.qopt { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr) 24px; align-items: center; gap: 12px; width: 100%; padding: 8px 12px 8px 8px; border: var(--line) solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-surface); text-align: left; color: var(--color-text); transition: border-color .15s ease, background-color .15s ease; }
+.qopt.is-selected { border-color: var(--color-text); outline: 1px solid var(--color-text); outline-offset: -2px; background: var(--color-info); }
+.qopt:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+.qopt__media { position: relative; width: 56px; height: 56px; border-radius: 6px; overflow: hidden; background: var(--color-placeholder); display: block; }
+.qopt__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.qopt__media .photo-tag { display: none; }
+[data-mode="wireframe"] .qopt__media img { visibility: hidden; }
+.qopt__media--art, .qopt__media--size { display: flex; align-items: center; justify-content: center; background: var(--color-bg); }
+.qopt__media--size span { font: 400 22px/1 var(--font-heading); }
+.qart { height: 48px; width: auto; }
+.qart__finger { fill: var(--color-surface); stroke: var(--color-line-strong); stroke-width: 1.5; }
+.qart__nail { fill: var(--color-placeholder); stroke: var(--color-text); stroke-width: 1.5; stroke-linejoin: round; }
+.qopt.is-selected .qart__nail { fill: var(--color-text); }
+.qopt__body { display: grid; gap: 2px; min-width: 0; }
+.qopt__title { font-weight: 500; font-size: 16px; }
+.qopt__text { font-size: 13px; color: var(--color-muted); }
+.qopt__check { width: 24px; height: 24px; border-radius: 50%; border: var(--line) solid var(--color-line-strong); background: var(--color-bg); color: transparent; display: flex; align-items: center; justify-content: center; }
+.qopt__check .icon { width: 14px; height: 14px; stroke-width: 2.4; }
+.qopt.is-selected .qopt__check { background: var(--color-text); border-color: var(--color-text); color: var(--color-on-primary); }
+.qfoot { margin: 0; text-align: center; font-size: var(--text-sm); color: var(--color-muted); }
+
+/* Results */
+.qresults { display: grid; gap: var(--space-3); padding-bottom: var(--space-4); }
+.qresults__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-1) var(--space-2); }
+.qresults__head .qhead__q { text-align: left; }
+.qchips { list-style: none; padding: 0; margin: var(--space-1) 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.qchips li { font-size: 13px; padding: 4px 12px; border-radius: 999px; background: var(--color-info); }
+.qgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3) var(--space-2); }
+.qresults__foot { margin: 0; text-align: center; }
+
+/* Phones: Back becomes an arrow only, so the bar never wraps */
+@media (max-width: 479px) {
+  .qbtn--back span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .qbtn--back { width: var(--tap); padding: 0; }
+}
+
+@media (min-width: 750px) {
+  .qgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Desktop: cards in a row that fill the space left under the bar */
+@media (min-width: 990px) {
+  .quiz__inner { gap: var(--space-3); padding-block: var(--space-3); }
+  .qhead__q { font-size: 40px; }
+  .qhead__hint { font-size: 17px; }
+  .qopts { grid-auto-rows: 1fr; justify-content: center; }
+  .qopts--photo { grid-template-columns: repeat(5, minmax(0, 1fr)); flex: 1; min-height: 0; max-height: 560px; width: 100%; }
+  .qopts--shape, .qopts--length { grid-template-columns: repeat(3, minmax(0, 220px)); }
+  .qopts--size { grid-template-columns: repeat(5, minmax(0, 170px)); }
+  .qopt { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden; }
+  .qopt__media { width: 100%; height: auto; border-radius: 0; }
+  .qopts--photo .qopt__media { flex: 1; min-height: 0; }
+  .qopt__media .photo-tag { display: inline-block; }
+  .qopt__media--art { height: 160px; }
+  .qopt__media--size { height: 110px; }
+  .qopt__media--size span { font-size: 34px; }
+  .qart { height: 120px; }
+  .qopt__body { padding: 14px 16px 16px; }
+  .qopt__check { position: absolute; top: 12px; right: 12px; }
+  .qgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); }
+}
+
+/* Short phone screens: tighter rows so all five options still fit */
+@media (max-width: 989px) and (max-height: 720px) {
+  .quiz__inner { gap: 12px; padding-block: 12px; }
+  .qopts { gap: 6px; }
+  .qopt { padding: 6px 12px 6px 6px; }
+  .qopt__media { width: 46px; height: 46px; }
+  .qopt { grid-template-columns: 46px minmax(0, 1fr) 24px; }
+  .qart { height: 40px; }
+  .qhead__q { font-size: 23px; }
+}
